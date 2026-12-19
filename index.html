@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Free Handmade Pricing Calculator 2026 — Candles, Crochet, Jewelry &amp; Soap</title>
+<link rel="canonical" href="https://robertomellado1919.github.io/etsy-handmade-price-calculator/" />
+<meta name="description" content="Free handmade pricing calculator for Etsy sellers: price candles, crochet, jewelry and soap from your materials, time and Etsy fees. Margin to price, price to profit, wholesale included. Runs in your browser." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Free Handmade Pricing Calculator 2026 — Candles, Crochet, Jewelry &amp; Soap" />
+<meta property="og:description" content="Price anything you make by hand: materials, your time and Etsy fees in, selling price and wholesale price out. Free, runs in your browser, nothing is uploaded." />
+<meta property="og:url" content="https://robertomellado1919.github.io/etsy-handmade-price-calculator/" />
+<style>
+  :root { --fondo:#f7f2ea; --panel:#fbf8f3; --tinta:#2f2e2b; --suave:#6b6a64; --linea:#e2d9ca; --ok:#4f7a54; --error:#a8433a; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.55 "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 36px 20px 60px; }
+  h1 { font: 34px/1.2 Georgia, serif; margin: 0 0 6px; }
+  h2 { font: 24px/1.2 Georgia, serif; margin: 0 0 10px; }
+  .bajada { color: var(--suave); margin: 0 0 18px; }
+  .arriba { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 0 0 16px; font-size: 15px; }
+  .modos { display: inline-flex; border: 1px solid var(--tinta); }
+  .modos button { border: 0; background: transparent; color: var(--tinta); padding: 9px 16px; font: inherit; font-size: 15px; cursor: pointer; }
+  .modos button.on { background: var(--tinta); color: #fff; }
+  button { font: inherit; font-size: 14px; padding: 8px 14px; border: 1px solid var(--tinta); background: var(--tinta); color: #fff; cursor: pointer; }
+  button.suave { background: transparent; color: var(--tinta); border-color: var(--linea); padding: 5px 10px; font-size: 13px; }
+  button.borde { background: transparent; color: var(--tinta); }
+  .resultado { background: var(--panel); border: 1px solid var(--linea); padding: 18px 22px; margin: 0 0 22px; }
+  .resultado .etq { font-size: 15px; color: var(--suave); }
+  .grande { font: 52px/1.1 Georgia, serif; margin: 2px 0 4px; }
+  .grande.malo { color: var(--error); }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 10px; }
+  @media (max-width: 720px) { .dos { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.det td { padding: 6px 0; border-bottom: 1px solid var(--linea); }
+  table.det td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  table.det tr.total td { font-weight: 700; font-size: 17px; border-bottom: none; padding-top: 10px; }
+  .lineas p { margin: 0 0 8px; font-size: 15px; }
+  .lineas .malo { color: var(--error); font-weight: 700; }
+  fieldset { border: 1px solid var(--linea); background: var(--panel); padding: 14px 18px 18px; margin: 0 0 18px; }
+  legend { font-weight: 600; padding: 0 6px; }
+  label.f { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; font-size: 15px; }
+  input[type=number], input[type=text], select { font: inherit; padding: 7px 9px; border: 1px solid var(--linea); background: #fff; }
+  input[type=number] { width: 110px; text-align: right; }
+  input[type=text] { width: 100%; }
+  input[type=checkbox] { width: 18px; height: 18px; }
+  .ayuda { display: block; font-size: 13px; color: var(--suave); margin-top: 2px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .fila select { flex: 1 1 160px; }
+  .fila input[type=number] { width: 90px; }
+  .fila input[type=text] { flex: 1 1 140px; width: auto; }
+  .fila .un { min-width: 36px; color: var(--suave); font-size: 14px; }
+  .lista { margin-top: 30px; }
+  .vacio { color: var(--suave); font-size: 14px; }
+  table.tab { font-size: 14px; }
+  table.tab th { text-align: right; font-weight: 600; padding: 6px 6px; border-bottom: 2px solid var(--linea); }
+  table.tab th:first-child, table.tab td:first-child { text-align: left; }
+  table.tab td { padding: 8px 6px; text-align: right; border-bottom: 1px solid var(--linea); vertical-align: middle; }
+  table.tab td:last-child { white-space: nowrap; }
+  table.tab tr.pierde td { background: #f6e1de; }
+  .barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+  details { margin: 0 0 18px; } summary { cursor: pointer; font-weight: 600; margin-bottom: 6px; }
+  .moneda label { font-weight: 600; } .moneda select { margin-left: 8px; }
+  footer { margin-top: 36px; font-size: 13px; color: var(--suave); }
+
+  .caja { margin-top: 40px; background: var(--panel); border: 1px solid var(--linea); padding: 20px 22px; }
+  .caja h2 { font: 24px/1.2 Georgia, serif; margin: 0 0 10px; }
+  .caja h3 { font: 19px/1.3 Georgia, serif; margin: 22px 0 6px; }
+  .caja p { margin: 0 0 10px; }
+  .caja ul { margin: 0; padding-left: 20px; } .caja li { margin: 6px 0; }
+  a.boton { display: inline-block; margin-top: 10px; padding: 13px 22px; background: var(--ok); color: #fff; font-weight: 700; text-decoration: none; border-radius: 4px; }
+  a.boton:hover, a.boton:focus { background: #3f6244; }
+  .faq details { border-top: 1px solid var(--linea); padding: 10px 0; margin: 0; }
+  .faq details:last-of-type { border-bottom: 1px solid var(--linea); }
+  .faq summary { cursor: pointer; font-weight: 600; margin: 0; }
+  .faq details p { margin: 8px 0 0; }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I price handmade items so I actually make a profit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Start from what one piece really costs you: the share of each material it uses, the minutes you work at an hourly pay you would accept, packaging, and any shipping you pay. Then add Etsy's fees, which are taken from what the buyer pays, and decide what margin you want to keep. This calculator does the sum in that order, so the price it gives already covers your materials, your time and the fees. If the price it shows looks too high for your market, the useful move is to cut a cost or batch more pieces, not to quietly pay yourself less."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What hourly rate should I pay myself?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use the lowest amount you would honestly accept for the same work from someone else, not zero. Many makers start by entering the local minimum wage and raise it as their skill and speed improve. In the examples on this page the rates run from US$10 for crocheting a beanie to US$15 for pouring candles and making jewelry. Whatever you enter, keep it in the calculation: a price that leaves out your time only looks profitable until you count the hours."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What margin should I aim for on Etsy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The margin here is the share of what the buyer pays that you keep after every cost and fee. The examples on this page use 35% to 50%, which leaves room for a sale, a coupon or a bad month. Use the Price → profit button to see what a lower price does to that number: in the beanie example, selling at US$45 instead of the US$57.13 the 35% margin asks for leaves a 21.4% margin, and a 10% discount on top drops it to 14.5%."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I charge for shipping or build it into the price?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Either works, as long as the calculator knows about it. Enter what you charge the buyer and what you actually pay the carrier in the two shipping fields. Etsy's 6.5% transaction fee and the payment processing fee are charged on the item price plus the shipping you charge, so free shipping and charged shipping do not cost the same in fees. Try both and compare the profit line."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I work out a wholesale price?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A common rule is that wholesale is half of your retail price, and that is what the calculator shows under every result. It only works if your retail price already leaves a healthy margin: a shop that sells at a 40% margin retail will keep far less when it sells at half the price. Check the wholesale figure against your cost per piece before you agree to a wholesale order."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it save my materials, and is my data private?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes to the first, and nothing leaves your device. The materials and products you save stay in this browser only, you can export them to a CSV file and import them again later, and the page loads no outside scripts and sends nothing anywhere. Clearing your browser data removes them, so export a copy now and then."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<main>
+  <h1>Free Handmade Pricing Calculator</h1>
+  <p class="bajada">Price anything you make by hand: candles, crochet, jewelry, soap. Save your materials once, build each product from them, and see your price. Change any number; everything updates as you type. Press “Try an example” to see a finished one.</p>
+
+  <div class="arriba">
+    <div class="modos" role="group" aria-label="Direction">
+      <button type="button" id="modoMargen" class="on">Margin → price</button>
+      <button type="button" id="modoPrecio">Price → profit</button>
+    </div>
+    <span class="moneda"><label for="moneda">Currency <select id="moneda"><option value="USD">US$ (USD)</option><option value="GBP">£ (GBP)</option><option value="EUR">€ (EUR)</option><option value="CAD">CA$ (CAD)</option><option value="AUD">AU$ (AUD)</option></select></label></span>
+    <button type="button" class="borde" id="ejemplo">Try an example</button>
+  </div>
+
+  <section class="resultado" aria-live="polite">
+    <div class="etq" id="etq">Sell it for</div>
+    <div class="grande" id="grande">—</div>
+    <div class="ayuda" id="subgrande"></div>
+    <div class="dos">
+      <table class="det" id="detalle"></table>
+      <div class="lineas" id="lineas"></div>
+    </div>
+  </section>
+
+  <div class="puente" style="margin:-8px 0 22px;padding:14px 18px;border:1px solid var(--linea);background:var(--panel)">
+    <p style="margin:0 0 4px">Price every product you make, plus 11 more tools for your shop?</p>
+    <a class="boton" href="https://tooler.gumroad.com/l/etsy-seller-toolkit?utm_source=tooler-web&utm_medium=handmade&utm_content=resultado">Get the Etsy Seller Toolkit — 12 tools, $9</a>
+    <p style="margin:10px 0 0;font-size:13px"><a href="https://tooler.gumroad.com/l/nktxe?utm_source=tooler-web&utm_medium=handmade&utm_content=gratis">Prefer it offline? Get the Profit Calculator free</a></p>
+  </div>
+
+
+  <fieldset>
+    <legend>This product</legend>
+    <label class="f">Product name <input type="text" id="nombre" maxlength="80" placeholder="e.g. Soy candle (8 oz)" aria-label="Product name" style="max-width:320px" /></label>
+    <div id="matsProducto"></div>
+    <div class="fila"><button type="button" class="suave" id="addMat">+ Add a material</button><span class="ayuda" id="sinMats"></span></div>
+    <label class="f" data-t="Pieces you make in one batch">Pieces you make in one batch <input type="number" id="tanda" value="1" step="1" min="1" /></label>
+    <label class="f" data-t="Work minutes for the whole batch">Work minutes for the whole batch <input type="number" id="minutos" value="60" step="5" min="0" /></label>
+    <label class="f" data-t="Your pay per hour ({m})">Your pay per hour (US$) <input type="number" id="tarifa" value="15" step="0.5" min="0" /></label>
+    <label class="f" data-t="Packaging, labels, extras per piece ({m})">Packaging, labels, extras per piece (US$) <input type="number" id="fijo" value="0.50" step="0.05" min="0" /></label>
+    <label class="f" data-t="Shipping you charge ({m})">Shipping you charge (US$) <input type="number" id="envioCobrado" value="0" step="0.01" min="0" /></label>
+    <label class="f" data-t="Shipping you pay ({m})">Shipping you pay (US$) <input type="number" id="envioPagado" value="0" step="0.01" min="0" /></label>
+    <label class="f" id="filaMargen">Margin you want (% of what the buyer pays) <input type="number" id="margen" value="40" step="1" min="0" max="95" /></label>
+    <label class="f" id="filaPrecio" data-t="The price I already have ({m})" hidden>The price I already have (US$) <input type="number" id="precio" value="25" step="0.01" min="0" /></label>
+    <label class="f">Discount to test (%) <input type="number" id="descuento" value="0" step="1" min="0" max="90" /></label>
+    <span class="ayuda">Discount shows your profit during a sale.</span>
+    <div class="barra"><button type="button" id="guardar">Save this product</button><span class="ayuda">Saved products appear in the table below.</span></div>
+  </fieldset>
+
+  <fieldset class="lista" id="materiales">
+    <legend>My materials</legend>
+    <span class="ayuda">What you bought and what you paid; the cost per unit is worked out for you and reused in every product.</span>
+    <div id="tablaMats"></div>
+    <div class="fila">
+      <input type="text" id="mNombre" maxlength="60" placeholder="Material (e.g. Soy wax)" aria-label="Material name" />
+      <input type="number" id="mCant" step="any" min="0" placeholder="Qty bought" aria-label="Quantity bought" />
+      <input type="text" id="mUnidad" maxlength="12" placeholder="Unit (oz, pcs…)" aria-label="Unit" style="max-width:130px" />
+      <input type="number" id="mPago" step="0.01" min="0" placeholder="Paid" aria-label="Paid" />
+      <button type="button" id="mGuardar">Save material</button>
+    </div>
+  </fieldset>
+
+  <details>
+    <summary>Etsy fees (editable)</summary>
+    <fieldset>
+      <label class="f" data-t="Listing fee ({m})">Listing fee (US$) <input type="number" id="publicacion" value="0.20" step="0.01" min="0" /></label>
+      <label class="f">Transaction fee (%) <input type="number" id="transaccion" value="6.5" step="0.1" min="0" /></label>
+      <label class="f">Payment processing (%) <input type="number" id="procesoPct" value="3" step="0.1" min="0" /></label>
+      <label class="f" data-t="Payment processing, fixed ({m})">Payment processing, fixed (US$) <input type="number" id="procesoFijo" value="0.25" step="0.01" min="0" /></label>
+      <span class="ayuda">Processing varies by country; Etsy shows yours in Shop Manager → Finances.</span>
+      <label class="f">Currency conversion (2.5%) <input type="checkbox" id="conversion" /></label>
+      <label class="f">Sale came from Offsite Ads <input type="checkbox" id="anuncios" /></label>
+      <label class="f">Offsite Ads rate (%) <input type="number" id="anunciosPct" value="15" step="1" min="0" /></label>
+    </fieldset>
+  </details>
+
+  <section class="lista" id="lista">
+    <h2>My products</h2>
+    <div id="tablaProds"></div>
+    <div class="barra">
+      <button type="button" class="borde" id="csv">Export CSV</button>
+      <button type="button" class="borde" id="importar">Import CSV</button>
+      <input type="file" id="archivo" accept=".csv,text/csv" hidden />
+      <span class="ayuda" id="msgCsv"></span>
+    </div>
+    <p class="ayuda">Saved only in this browser. Nothing is sent anywhere.</p>
+  </section>
+
+  <section class="caja">
+    <h2>How to price handmade items: the formula</h2>
+    <p>A handmade price has to cover four things before you earn anything: what the materials cost, what your time is worth, what Etsy takes, and the profit you want to keep. The calculator builds the number in that order, and you can see every line in the breakdown under the result.</p>
+    <p><b>Step 1, cost per piece.</b> Each material you save has a cost per unit: what you paid divided by how much you bought (a US$28 bag with 160 oz of soy wax is US$0.175 an ounce). A product uses some quantity of each material for a whole batch, so the materials per piece are the batch total divided by the number of pieces in the batch. Add your time, which is the minutes for the whole batch divided by 60, times your hourly pay, divided by the pieces. Then add the packaging and extras for one piece and any shipping you pay yourself. That sum is your cost per piece.</p>
+    <p><b>Step 2, Etsy's fees.</b> They are calculated on what the buyer pays, meaning the item price plus the shipping you charge: a US$0.20 listing fee, a 6.5% transaction fee, and payment processing of 3% + US$0.25 in the US. Ticking Offsite Ads or currency conversion adds their rates; all of them are editable.</p>
+    <p><b>Step 3, margin to price.</b> You choose the margin you want, as a share of what the buyer pays. Because the fees grow with the price, the calculator solves for the price that leaves exactly that margin after cost and fees, subtracts the shipping you charge, and rounds up to the next cent. Wholesale is shown as half of that retail price.</p>
+    <p><b>Step 4, price to profit.</b> Already have a price? Switch to Price → profit and the same sum runs backwards: it shows what you keep per piece, your margin, and a red warning if you lose money on every sale. Add a discount percentage to see your profit during a sale.</p>
+  </section>
+
+  <section class="caja">
+    <h2>Four worked examples</h2>
+    <p>These are the four products behind the “Try an example” button, with the numbers the calculator gives. Press the button and load each one from “My products” to check them yourself. All four use Etsy's standard US rates and a sale discount between 10% and 20%.</p>
+    <h3>How to price a soy candle</h3>
+    <p>A batch of six 8 oz candles uses 40 oz of soy wax (US$7.00), six jars (US$9.00), six wicks (US$1.08), 3 oz of fragrance oil (US$2.63) and six labels (US$0.72). That is US$3.40 of materials per candle. The batch takes 90 minutes at US$15 an hour, which is US$3.75 per candle. Add US$0.60 of packaging and the US$5.20 you pay to ship it, and one candle costs US$12.95. The buyer pays US$5.99 shipping, so for a 40% margin the calculator asks US$20.56 for the candle: the buyer pays US$26.55, Etsy takes US$2.97, and you keep US$10.62. Wholesale comes to US$10.28. If you list it at US$24 instead you keep US$13.74 (45.8%), and with 15% off, at US$20.40, you still keep US$10.48.</p>
+    <h3>How to price a crochet beanie</h3>
+    <p>One beanie uses two skeins of cotton yarn (US$8.80) and a fabric tag (US$0.15). Making it takes two hours, and at US$10 an hour that is US$20.00 of your time, by far the biggest cost. With US$0.80 of packaging and US$4.00 paid for shipping, a beanie costs US$33.75. For a 35% margin the price is US$57.13 (buyer pays US$61.63 with US$4.50 shipping, fees are US$6.30, you keep US$21.58), and wholesale is US$28.57. At the US$45 many shops would list it, you keep US$10.60, a 21.4% margin, and 10% off leaves US$6.52. That is the case where the calculator earns its keep: the price feels normal and the profit is thin.</p>
+    <h3>How to price beaded earrings</h3>
+    <p>Making four pairs takes 12 grams of seed beads (US$1.44), eight ear wires (US$0.80) and eight jump rings (US$0.24), only US$0.62 per pair. The 50 minutes at US$15 an hour add US$3.13 per pair, packaging US$0.90 and shipping US$3.00, for a cost of US$7.65. A 50% margin gives US$16.49: the buyer pays US$19.99 with US$3.50 shipping, Etsy takes US$2.35 and you keep US$10.00. Wholesale is US$8.24. At US$18 you keep US$11.36 (52.9%), and a 20% sale at US$14.40 still leaves US$8.10 (45.3%), so jewelry can take a bigger discount than the other three.</p>
+    <h3>How to price a cold process soap bar</h3>
+    <p>A batch of 12 bars uses 16 oz of olive oil (US$3.00), 10 oz of coconut oil (US$2.96), 4.2 oz of lye (US$1.05) and 1 oz of lavender essential oil (US$4.00), US$0.92 of materials per bar. Two hours at US$12 an hour is US$2.00 per bar, plus US$0.50 of packaging and US$4.00 of shipping, so a bar costs US$7.42. For a 45% margin the price is US$12.80: the buyer pays US$17.30 with US$4.50 shipping, fees are US$2.09 and you keep US$7.79. Wholesale is US$6.40. At US$9 you keep US$4.35 (32.2%), and with 10% off, US$3.54. Because shipping is a big share of a light product, selling soap in sets often protects your profit better than a discount does.</p>
+  </section>
+
+  <section class="caja otras tarifas">
+    <h2>Etsy fees as of <time datetime="2026-12">December 2026</time></h2>
+    <ul>
+      <li>Listing fee: US$0.20 per listing (4 months or until it sells).</li>
+      <li>Transaction fee: 6.5% of the item price plus shipping and gift wrap.</li>
+      <li>Payment processing in the US: 3% + US$0.25 per order (varies by country).</li>
+      <li>Offsite Ads: 15% (12% for shops over US$10,000 a year), capped at US$100 per order.</li>
+      <li>Fees change. Source: <a href="https://www.etsy.com/legal/fees" rel="noopener">Etsy Fees &amp; Payments Policy</a>.</li>
+    </ul>
+  </section>
+
+  <section class="caja otras">
+    <h2>More free Etsy tools</h2>
+    <ul>
+      <li><a href="https://robertomellado1919.github.io/etsy-profit-calculator/">Etsy Fee &amp; Profit Calculator</a>: see what you keep from each sale after Etsy and Printify costs.</li>
+      <li><a href="https://robertomellado1919.github.io/etsy-listing-checker/">Etsy Listing Checker</a>: check a title, tags and description against Etsy&#x27;s limits.</li>
+      <li><a href="https://robertomellado1919.github.io/etsy-coupon-calculator/">Etsy Coupon &amp; Sale Calculator</a>: find the biggest discount you can run without losing money.</li>
+      <li><a href="https://robertomellado1919.github.io/etsy-return-policy-generator/">Etsy Return Policy Generator</a>: write a return policy ready to paste into Shop Policies.</li>
+    </ul>
+  </section>
+
+  <section class="caja faq">
+    <h2>FAQ</h2>
+    <details><summary>How do I price handmade items so I actually make a profit?</summary><p>Start from what one piece really costs you: the share of each material it uses, the minutes you work at an hourly pay you would accept, packaging, and any shipping you pay. Then add Etsy's fees, which are taken from what the buyer pays, and decide what margin you want to keep. This calculator does the sum in that order, so the price it gives already covers your materials, your time and the fees. If the price it shows looks too high for your market, the useful move is to cut a cost or batch more pieces, not to quietly pay yourself less.</p></details>
+    <details><summary>What hourly rate should I pay myself?</summary><p>Use the lowest amount you would honestly accept for the same work from someone else, not zero. Many makers start by entering the local minimum wage and raise it as their skill and speed improve. In the examples on this page the rates run from US$10 for crocheting a beanie to US$15 for pouring candles and making jewelry. Whatever you enter, keep it in the calculation: a price that leaves out your time only looks profitable until you count the hours.</p></details>
+    <details><summary>What margin should I aim for on Etsy?</summary><p>The margin here is the share of what the buyer pays that you keep after every cost and fee. The examples on this page use 35% to 50%, which leaves room for a sale, a coupon or a bad month. Use the Price → profit button to see what a lower price does to that number: in the beanie example, selling at US$45 instead of the US$57.13 the 35% margin asks for leaves a 21.4% margin, and a 10% discount on top drops it to 14.5%.</p></details>
+    <details><summary>Should I charge for shipping or build it into the price?</summary><p>Either works, as long as the calculator knows about it. Enter what you charge the buyer and what you actually pay the carrier in the two shipping fields. Etsy's 6.5% transaction fee and the payment processing fee are charged on the item price plus the shipping you charge, so free shipping and charged shipping do not cost the same in fees. Try both and compare the profit line.</p></details>
+    <details><summary>How do I work out a wholesale price?</summary><p>A common rule is that wholesale is half of your retail price, and that is what the calculator shows under every result. It only works if your retail price already leaves a healthy margin: a shop that sells at a 40% margin retail will keep far less when it sells at half the price. Check the wholesale figure against your cost per piece before you agree to a wholesale order.</p></details>
+    <details><summary>Does it save my materials, and is my data private?</summary><p>Yes to the first, and nothing leaves your device. The materials and products you save stay in this browser only, you can export them to a CSV file and import them again later, and the page loads no outside scripts and sends nothing anywhere. Clearing your browser data removes them, so export a copy now and then.</p></details>
+  </section>
+
+  <section class="caja">
+    <h2>Need the rest of your Etsy toolkit?</h2>
+    <p>Eleven more browser tools for Etsy sellers: profit calculator, coupon calculator, listing checker, tag gap analyzer and more. One payment, no subscription.</p>
+    <a class="boton" href="https://tooler.gumroad.com/l/etsy-seller-toolkit?utm_source=tooler-web&utm_medium=handmade&utm_content=final">Get the Etsy Seller Toolkit — 12 tools, $9</a>
+  </section>
+
+  <footer>Made by Tooler. Fees reflect Etsy's standard rates for a US-dollar shop: US$0.20 listing, 6.5% transaction on item plus shipping, payment processing that varies by country, and optional Offsite Ads. Etsy changes its fees from time to time; check your own statement for the exact numbers. Wholesale is shown at 50% of your retail price. Taxes, VAT and currency conversion of amounts are not included.</footer>
+</main>
+<script>
+  // === NUCLEO START ===
+  const CLAVE = "tooler.handmade.v1";
+  const AJ0 = { publicacion: 0.2, transaccion: 6.5, procesoPct: 3, procesoFijo: 0.25, anunciosPct: 15, anuncios: false, conversion: false };
+  const NUM = (v) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : 0; };
+  const r2 = (n) => Math.round(n * 100) / 100;
+  const limpio = (s) => String(s == null ? "" : s).replace(/[;\r\n]+/g, ",").replace(/\s+/g, " ").trim();
+  function costoUnidad(m) { return NUM(m.cant) > 0 ? NUM(m.pago) / NUM(m.cant) : 0; }
+  function costoPieza(p, mats, aj) {
+    const tanda = Math.max(1, NUM(p.tanda) || 1);
+    let mate = 0;
+    (p.items || []).forEach((it) => { const m = mats.find((x) => x.id === it.mat); if (m) mate += NUM(it.cant) * costoUnidad(m); });
+    const trabajo = (NUM(p.minutos) / 60) * NUM(p.tarifa);
+    const materiales = mate / tanda, mano = trabajo / tanda, fijo = NUM(p.fijo), envioPagado = NUM(p.envioPagado);
+    return { materiales, trabajo: mano, fijo, envioPagado, total: materiales + mano + fijo + envioPagado };
+  }
+  function comisiones(venta, aj) {
+    let t = NUM(aj.publicacion) + (venta * NUM(aj.transaccion)) / 100 + (venta * NUM(aj.procesoPct)) / 100 + NUM(aj.procesoFijo);
+    if (aj.conversion) t += venta * 0.025;
+    if (aj.anuncios) t += Math.min((venta * NUM(aj.anunciosPct)) / 100, 100);
+    return t;
+  }
+  function adelante(p, mats, aj, precio, desc) {
+    const c = costoPieza(p, mats, aj);
+    const neto = NUM(precio) * (1 - Math.min(NUM(desc), 100) / 100);
+    const venta = neto + NUM(p.envioCobrado);
+    const fees = comisiones(venta, aj);
+    const ganancia = venta - fees - c.total;
+    return { costo: c, precioNeto: neto, venta, comisiones: fees, ganancia, margen: venta > 0 ? (ganancia / venta) * 100 : 0 };
+  }
+  function precioPorMargen(p, mats, aj) {
+    const c = costoPieza(p, mats, aj);
+    const m = Math.min(NUM(p.margen), 95) / 100;
+    let r = (NUM(aj.transaccion) + NUM(aj.procesoPct) + (aj.conversion ? 2.5 : 0) + (aj.anuncios ? NUM(aj.anunciosPct) : 0)) / 100;
+    const fijoFees = NUM(aj.publicacion) + NUM(aj.procesoFijo);
+    let den = 1 - r - m;
+    if (den <= 0) return null;
+    let venta = (fijoFees + c.total) / den;
+    if (aj.anuncios && (venta * NUM(aj.anunciosPct)) / 100 > 100) {
+      r -= NUM(aj.anunciosPct) / 100;
+      den = 1 - r - m;
+      if (den <= 0) return null;
+      venta = (fijoFees + 100 + c.total) / den;
+    }
+    const precio = Math.max(0, venta - NUM(p.envioCobrado));
+    return Math.ceil(precio * 100 - 1e-7) / 100;
+  }
+  function resumen(p, mats, aj, modo) {
+    const precio = modo === "margen" ? precioPorMargen(p, mats, aj) : NUM(p.precio);
+    if (precio === null) return null;
+    const base = adelante(p, mats, aj, precio, 0);
+    const oferta = NUM(p.descuento) > 0 ? adelante(p, mats, aj, precio, p.descuento) : null;
+    return { precio, mayorista: r2(precio * 0.5), base, oferta };
+  }
+  function celdaTexto(v) {
+    let s = String(v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  const celdaNum = (v) => String(v);
+  const CAB = ["Type", "Name", "Quantity bought", "Unit", "Paid", "Materials used", "Pieces per batch", "Work minutes per batch", "Hourly pay", "Extras per piece", "Shipping charged", "Shipping paid", "Margin wanted %", "My price", "Discount %", "Currency", "Cost per piece", "Profit per piece", "Margin %"];
+  function aCSV(mats, prods, aj, codigo, modoPorProducto) {
+    const filas = [CAB.map(celdaTexto).join(",")];
+    mats.forEach((m) => filas.push([celdaTexto("Material"), celdaTexto(m.nombre), celdaNum(m.cant), celdaTexto(m.unidad || ""), celdaNum(m.pago)].join(",")));
+    prods.forEach((p) => {
+      const usados = (p.items || []).map((it) => { const m = mats.find((x) => x.id === it.mat); return m ? it.cant + " × " + m.nombre : null; }).filter(Boolean).join("; ");
+      const rs = resumen(p, mats, aj, "precio");
+      const precioCalc = NUM(p.precio) > 0 ? NUM(p.precio) : (precioPorMargen(p, mats, aj) || 0);
+      const f = adelante(p, mats, aj, precioCalc, 0);
+      filas.push([celdaTexto("Product"), celdaTexto(p.nombre), "", "", "", celdaTexto(usados), celdaNum(p.tanda), celdaNum(p.minutos), celdaNum(p.tarifa), celdaNum(p.fijo), celdaNum(p.envioCobrado), celdaNum(p.envioPagado), celdaNum(p.margen), celdaNum(NUM(p.precio)), celdaNum(p.descuento), celdaTexto(codigo || "USD"), celdaNum(r2(f.costo.total)), celdaNum(r2(f.ganancia)), celdaNum(r2(f.margen))].join(","));
+    });
+    return filas.join("\r\n");
+  }
+  function leerCSV(texto) {
+    const t = String(texto).replace(/^﻿/, "");
+    const filas = []; let fila = [], cel = "", q = false;
+    for (let i = 0; i < t.length; i++) {
+      const ch = t[i];
+      if (q) { if (ch === '"') { if (t[i + 1] === '"') { cel += '"'; i++; } else q = false; } else cel += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === ",") { fila.push(cel); cel = ""; }
+      else if (ch === "\n" || ch === "\r") { if (ch === "\r" && t[i + 1] === "\n") i++; fila.push(cel); filas.push(fila); fila = []; cel = ""; }
+      else cel += ch;
+    }
+    if (cel !== "" || fila.length) { fila.push(cel); filas.push(fila); }
+    return filas.filter((f) => f.some((c) => c !== ""));
+  }
+  const sinApostrofe = (s) => (/^'[=+\-@\t\r]/.test(s) ? s.slice(1) : s);
+  const nuevoId = () => "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  function agregarMaterial(mats, m) {
+    const nombre = limpio(m.nombre).slice(0, 60) || "Material";
+    const nuevo = { id: m.id || nuevoId(), nombre, cant: NUM(m.cant), unidad: limpio(m.unidad).slice(0, 12), pago: NUM(m.pago) };
+    const i = mats.findIndex((x) => x.nombre.toLowerCase() === nombre.toLowerCase());
+    if (i >= 0) { const c = mats.slice(); nuevo.id = mats[i].id; c[i] = nuevo; return c; }
+    return mats.concat([nuevo]);
+  }
+  function agregarProducto(prods, p) {
+    const nombre = limpio(p.nombre).slice(0, 80) || "Untitled product";
+    const nuevo = Object.assign({}, p, { nombre, id: p.id || nuevoId() });
+    const i = prods.findIndex((x) => x.nombre.toLowerCase() === nombre.toLowerCase());
+    if (i >= 0) { const c = prods.slice(); nuevo.id = prods[i].id; c[i] = nuevo; return c; }
+    return prods.concat([nuevo]);
+  }
+  function importarCSV(texto, mats, prods) {
+    const filas = leerCSV(texto);
+    if (!filas.length || filas[0][0] !== "Type") return { error: "This does not look like a CSV exported from this tool.", mats, prods, nMats: 0, nProds: 0 };
+    let m2 = mats.slice(), p2 = prods.slice(), nMats = 0, nProds = 0;
+    filas.slice(1).forEach((f) => { if (f[0] === "Material") { m2 = agregarMaterial(m2, { nombre: sinApostrofe(f[1] || ""), cant: f[2], unidad: sinApostrofe(f[3] || ""), pago: f[4] }); nMats++; } });
+    filas.slice(1).forEach((f) => {
+      if (f[0] !== "Product") return;
+      const items = [];
+      String(f[5] || "").split("; ").forEach((x) => {
+        const k = x.indexOf(" × "); if (k < 0) return;
+        const m = m2.find((y) => y.nombre.toLowerCase() === x.slice(k + 3).trim().toLowerCase());
+        if (m) items.push({ mat: m.id, cant: NUM(x.slice(0, k)) });
+      });
+      p2 = agregarProducto(p2, { nombre: sinApostrofe(f[1] || ""), items, tanda: NUM(f[6]) || 1, minutos: NUM(f[7]), tarifa: NUM(f[8]), fijo: NUM(f[9]), envioCobrado: NUM(f[10]), envioPagado: NUM(f[11]), margen: NUM(f[12]), precio: NUM(f[13]), descuento: NUM(f[14]) });
+      nProds++;
+    });
+    return { mats: m2, prods: p2, nMats, nProds };
+  }
+  function ejemploDatos() {
+    const M = (nombre, cant, unidad, pago) => ({ id: "ej-" + nombre.toLowerCase().replace(/[^a-z]+/g, "-"), nombre, cant, unidad, pago });
+    const mats = [
+      M("Soy wax", 160, "oz", 28), M("Candle jar 8 oz", 12, "pcs", 18), M("Cotton wick", 50, "pcs", 9), M("Fragrance oil", 16, "oz", 14), M("Candle labels", 100, "pcs", 12),
+      M("Cotton yarn", 5, "skein", 22), M("Fabric tag", 50, "pcs", 7.5),
+      M("Seed beads", 50, "g", 6), M("Ear wires", 50, "pcs", 5), M("Jump rings", 100, "pcs", 3),
+      M("Olive oil", 128, "oz", 24), M("Coconut oil", 54, "oz", 16), M("Lye", 32, "oz", 8), M("Lavender essential oil", 4, "oz", 16),
+    ];
+    const id = (n) => mats.find((m) => m.nombre === n).id;
+    const I = (n, c) => ({ mat: id(n), cant: c });
+    const prods = [
+      { nombre: "Soy candle (8 oz)", items: [I("Soy wax", 40), I("Candle jar 8 oz", 6), I("Cotton wick", 6), I("Fragrance oil", 3), I("Candle labels", 6)], tanda: 6, minutos: 90, tarifa: 15, fijo: 0.6, envioCobrado: 5.99, envioPagado: 5.2, margen: 40, precio: 24, descuento: 15 },
+      { nombre: "Crochet beanie", items: [I("Cotton yarn", 2), I("Fabric tag", 1)], tanda: 1, minutos: 120, tarifa: 10, fijo: 0.8, envioCobrado: 4.5, envioPagado: 4, margen: 35, precio: 45, descuento: 10 },
+      { nombre: "Beaded earrings", items: [I("Seed beads", 12), I("Ear wires", 8), I("Jump rings", 8)], tanda: 4, minutos: 50, tarifa: 15, fijo: 0.9, envioCobrado: 3.5, envioPagado: 3, margen: 50, precio: 18, descuento: 20 },
+      { nombre: "Cold process soap bar", items: [I("Olive oil", 16), I("Coconut oil", 10), I("Lye", 4.2), I("Lavender essential oil", 1)], tanda: 12, minutos: 120, tarifa: 12, fijo: 0.5, envioCobrado: 4.5, envioPagado: 4, margen: 45, precio: 9, descuento: 10 },
+    ].map((p, i) => Object.assign({ id: "ejp" + i }, p));
+    return { mats, prods };
+  }
+  // === NUCLEO END ===
+  const $ = (id) => document.getElementById(id);
+  const num = (id) => Math.max(0, Number($(id).value) || 0);
+  const MONEDAS = { USD: "US$", GBP: "£", EUR: "€", CAD: "CA$", AUD: "AU$" };
+  const CLAVE_MONEDA = "tooler.currency.v1";
+  let moneda = "USD";
+  try { const g = localStorage.getItem(CLAVE_MONEDA); if (g && Object.prototype.hasOwnProperty.call(MONEDAS, g)) moneda = g; } catch (e) {}
+  const simb = () => MONEDAS[moneda];
+  const usd = (n) => (n < 0 ? "−" : "") + simb() + Math.abs(n).toFixed(2);
+  function etiquetasMoneda() {
+    $("moneda").value = moneda;
+    document.querySelectorAll("[data-t]").forEach((e) => {
+      const s = e.dataset.t.replace("{m}", simb());
+      if (e.firstChild) e.firstChild.nodeValue = s + " ";
+    });
+  }
+  const almacen = (() => { try { const t = "__t"; localStorage.setItem(t, "1"); localStorage.removeItem(t); return localStorage; } catch (e) { const m = {}; return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); } }; } })();
+  function leerTodo() {
+    try {
+      const d = JSON.parse(almacen.getItem(CLAVE) || "{}");
+      const mats = Array.isArray(d.mats) ? d.mats.filter((m) => m && typeof m.nombre === "string" && m.id) : [];
+      const prods = Array.isArray(d.prods) ? d.prods.filter((p) => p && typeof p.nombre === "string" && p.id) : [];
+      return { mats, prods, aj: Object.assign({}, AJ0, d.aj || {}), modo: d.modo === "precio" ? "precio" : "margen" };
+    } catch (e) { return { mats: [], prods: [], aj: Object.assign({}, AJ0), modo: "margen" }; }
+  }
+  let { mats, prods, modo } = leerTodo();
+  let filas = [{ mat: "", cant: 1 }];
+  const AJ_NUM = ["publicacion", "transaccion", "procesoPct", "procesoFijo", "anunciosPct"];
+  function ajustes() { const a = {}; AJ_NUM.forEach((k) => { a[k] = num(k); }); a.anuncios = $("anuncios").checked; a.conversion = $("conversion").checked; return a; }
+  function ponerAjustes(a) { AJ_NUM.forEach((k) => { $(k).value = a[k]; }); $("anuncios").checked = !!a.anuncios; $("conversion").checked = !!a.conversion; }
+  ponerAjustes(leerTodo().aj);
+  function guardarTodo() { almacen.setItem(CLAVE, JSON.stringify({ mats, prods, aj: ajustes(), modo })); }
+
+  function productoActual() {
+    return { nombre: $("nombre").value, items: filas.filter((f) => f.mat).map((f) => ({ mat: f.mat, cant: NUM(f.cant) })), tanda: Math.max(1, num("tanda")), minutos: num("minutos"), tarifa: num("tarifa"), fijo: num("fijo"), envioCobrado: num("envioCobrado"), envioPagado: num("envioPagado"), margen: Math.min(num("margen"), 95), precio: num("precio"), descuento: Math.min(num("descuento"), 90) };
+  }
+  function ponerProducto(p) {
+    $("nombre").value = p.nombre;
+    filas = (p.items || []).map((i) => ({ mat: i.mat, cant: i.cant }));
+    if (!filas.length) filas = [{ mat: "", cant: 1 }];
+    ["tanda", "minutos", "tarifa", "fijo", "envioCobrado", "envioPagado", "margen", "precio", "descuento"].forEach((k) => { $(k).value = p[k]; });
+    dibujarFilas(); actualizar();
+  }
+
+  function fila(td, texto) { const tr = document.createElement("tr"); tr.innerHTML = "<td></td><td></td>"; tr.children[0].textContent = texto[0]; tr.children[1].textContent = texto[1]; return tr; }
+  function actualizar() {
+    $("modoMargen").className = modo === "margen" ? "on" : "";
+    $("modoPrecio").className = modo === "precio" ? "on" : "";
+    $("filaMargen").hidden = modo !== "margen";
+    $("filaPrecio").hidden = modo !== "precio";
+    const p = productoActual(), aj = ajustes();
+    const r = resumen(p, mats, aj, modo);
+    const lineas = $("lineas"); lineas.textContent = "";
+    const add = (t, cls) => { const e = document.createElement("p"); e.textContent = t; if (cls) e.className = cls; lineas.appendChild(e); };
+    if (!r) { $("etq").textContent = "Sell it for"; $("grande").textContent = "—"; $("grande").classList.remove("malo"); $("subgrande").textContent = "That margin is too high once Etsy's fees are taken off. Lower it."; $("detalle").replaceChildren(); return; }
+    const b = r.base;
+    if (modo === "margen") {
+      $("etq").textContent = "Sell it for";
+      $("grande").textContent = usd(r.precio);
+      $("grande").classList.remove("malo");
+      $("subgrande").textContent = "Item price for a " + p.margen + "% margin";
+      add("Wholesale price (50% of retail): " + usd(r.mayorista));
+      add("You keep " + usd(b.ganancia) + " per piece (" + b.margen.toFixed(1) + "% of what the buyer pays).");
+    } else {
+      $("etq").textContent = "You keep per piece";
+      $("grande").textContent = usd(b.ganancia);
+      $("grande").classList.toggle("malo", b.ganancia < 0);
+      $("subgrande").textContent = b.margen.toFixed(1) + "% margin at " + usd(r.precio);
+      add("Wholesale price (50% of retail): " + usd(r.mayorista));
+      if (b.ganancia < 0) add("You lose money on every sale at this price.", "malo");
+    }
+    if (r.oferta) {
+      const o = r.oferta;
+      add("With " + p.descuento + "% off (" + usd(r.precio * (1 - p.descuento / 100)) + "): you keep " + usd(o.ganancia) + " (" + o.margen.toFixed(1) + "%).", o.ganancia < 0 ? "malo" : "");
+    }
+    const c = b.costo;
+    const tabla = [["Buyer pays", usd(b.venta)], ["Etsy fees", usd(-b.comisiones)], ["Materials", usd(-c.materiales)], ["Your time", usd(-c.trabajo)], ["Packaging and extras", usd(-c.fijo)]];
+    if (c.envioPagado > 0) tabla.push(["Shipping you pay", usd(-c.envioPagado)]);
+    const total = document.createElement("tr"); total.className = "total"; total.innerHTML = "<td>You keep</td><td></td>"; total.children[1].textContent = usd(b.ganancia);
+    $("detalle").replaceChildren(...tabla.map(fila.bind(null, null)), total);
+  }
+
+  function dibujarFilas() {
+    const caja = $("matsProducto"); caja.textContent = "";
+    $("sinMats").textContent = mats.length ? "" : "Add your materials in “My materials” below first.";
+    filas.forEach((f, i) => {
+      const d = document.createElement("div"); d.className = "fila";
+      const s = document.createElement("select");
+      const o0 = document.createElement("option"); o0.value = ""; o0.textContent = "Choose a material…"; s.appendChild(o0);
+      mats.forEach((m) => { const o = document.createElement("option"); o.value = m.id; o.textContent = m.nombre; s.appendChild(o); });
+      s.value = f.mat; s.addEventListener("change", () => { f.mat = s.value; dibujarFilas(); actualizar(); });
+      const n = document.createElement("input"); n.type = "number"; n.min = "0"; n.step = "any"; n.value = f.cant; n.setAttribute("aria-label", "Quantity used in the batch");
+      n.addEventListener("input", () => { f.cant = n.value; actualizar(); });
+      const m = mats.find((x) => x.id === f.mat);
+      const u = document.createElement("span"); u.className = "un"; u.textContent = m ? (m.unidad || "") + " per batch" : "";
+      const x = document.createElement("button"); x.type = "button"; x.className = "suave"; x.textContent = "Remove";
+      x.addEventListener("click", () => { filas.splice(i, 1); if (!filas.length) filas = [{ mat: "", cant: 1 }]; dibujarFilas(); actualizar(); });
+      d.append(s, n, u, x); caja.appendChild(d);
+    });
+  }
+  function dibujarMats() {
+    const caja = $("tablaMats");
+    if (!mats.length) { caja.innerHTML = '<p class="vacio">No materials yet. Add the first one below, or press “Try an example”.</p>'; return; }
+    const t = document.createElement("table"); t.className = "tab";
+    t.innerHTML = "<thead><tr><th>Material</th><th>Bought</th><th>Paid</th><th>Cost per unit</th><th></th></tr></thead><tbody></tbody>";
+    mats.forEach((m) => {
+      const tr = document.createElement("tr"); tr.innerHTML = "<td></td><td></td><td></td><td></td><td></td>";
+      tr.children[0].textContent = m.nombre; tr.children[1].textContent = m.cant + " " + (m.unidad || ""); tr.children[2].textContent = usd(m.pago);
+      const cu = costoUnidad(m); tr.children[3].textContent = simb() + (cu < 1 ? cu.toFixed(3) : cu.toFixed(2)) + (m.unidad ? " / " + m.unidad : "");
+      const e = document.createElement("button"); e.type = "button"; e.className = "suave"; e.textContent = "Edit";
+      e.onclick = () => { $("mNombre").value = m.nombre; $("mCant").value = m.cant; $("mUnidad").value = m.unidad; $("mPago").value = m.pago; };
+      const b = document.createElement("button"); b.type = "button"; b.className = "suave"; b.textContent = "Delete"; b.style.marginLeft = "6px";
+      b.onclick = () => { mats = mats.filter((x) => x.id !== m.id); prods.forEach((p) => { p.items = (p.items || []).filter((i) => i.mat !== m.id); }); filas.forEach((f) => { if (f.mat === m.id) f.mat = ""; }); guardarTodo(); dibujarTodo(); };
+      tr.children[4].append(e, b); t.tBodies[0].appendChild(tr);
+    });
+    caja.replaceChildren(t);
+  }
+  function dibujarProds() {
+    const caja = $("tablaProds");
+    if (!prods.length) { caja.innerHTML = '<p class="vacio">No products saved yet. Fill in the form above and press “Save this product”.</p>'; return; }
+    const aj = ajustes();
+    const t = document.createElement("table"); t.className = "tab";
+    t.innerHTML = "<thead><tr><th>Product</th><th>Cost / piece</th><th>Price</th><th>Profit</th><th>Margin</th><th></th></tr></thead><tbody></tbody>";
+    prods.forEach((p) => {
+      const r = resumen(p, mats, aj, modo); const tr = document.createElement("tr"); tr.innerHTML = "<td></td><td></td><td></td><td></td><td></td><td></td>";
+      tr.children[0].textContent = p.nombre; tr.children[1].textContent = usd(costoPieza(p, mats, aj).total);
+      if (r) { tr.children[2].textContent = usd(r.precio); tr.children[3].textContent = usd(r.base.ganancia); tr.children[4].textContent = r.base.margen.toFixed(1) + "%"; if (r.base.ganancia < 0) { tr.className = "pierde"; tr.children[3].style.color = "var(--error)"; } }
+      else { tr.children[2].textContent = "—"; tr.children[3].textContent = "—"; tr.children[4].textContent = "—"; }
+      const l = document.createElement("button"); l.type = "button"; l.className = "suave"; l.textContent = "Load"; l.onclick = () => ponerProducto(p);
+      const b = document.createElement("button"); b.type = "button"; b.className = "suave"; b.textContent = "Delete"; b.style.marginLeft = "6px";
+      b.onclick = () => { prods = prods.filter((x) => x.id !== p.id); guardarTodo(); dibujarProds(); };
+      tr.children[5].append(l, b); t.tBodies[0].appendChild(tr);
+    });
+    caja.replaceChildren(t);
+  }
+  function dibujarTodo() { dibujarMats(); dibujarFilas(); dibujarProds(); actualizar(); }
+
+  function fijarModo(m) { modo = m; guardarTodo(); actualizar(); dibujarProds(); }
+  $("modoMargen").addEventListener("click", () => fijarModo("margen"));
+  $("modoPrecio").addEventListener("click", () => fijarModo("precio"));
+  document.querySelectorAll("input").forEach((i) => i.addEventListener("input", () => { actualizar(); if (AJ_NUM.indexOf(i.id) >= 0) { guardarTodo(); dibujarProds(); } }));
+  ["anuncios", "conversion"].forEach((k) => $(k).addEventListener("change", () => { actualizar(); guardarTodo(); dibujarProds(); }));
+  $("moneda").addEventListener("change", () => {
+    const v = $("moneda").value; if (!Object.prototype.hasOwnProperty.call(MONEDAS, v)) return;
+    moneda = v; try { localStorage.setItem(CLAVE_MONEDA, v); } catch (e) {}
+    etiquetasMoneda(); dibujarTodo();
+  });
+  $("addMat").addEventListener("click", () => { filas.push({ mat: "", cant: 1 }); dibujarFilas(); });
+  $("mGuardar").addEventListener("click", () => {
+    if (!limpio($("mNombre").value)) return;
+    mats = agregarMaterial(mats, { nombre: $("mNombre").value, cant: $("mCant").value, unidad: $("mUnidad").value, pago: $("mPago").value });
+    ["mNombre", "mCant", "mUnidad", "mPago"].forEach((k) => { $(k).value = ""; });
+    guardarTodo(); dibujarTodo();
+  });
+  $("guardar").addEventListener("click", () => { prods = agregarProducto(prods, productoActual()); guardarTodo(); dibujarProds(); });
+  function cargarEjemplo() {
+    const e = ejemploDatos(); mats = e.mats; prods = e.prods; guardarTodo(); ponerProducto(prods[0]); dibujarTodo();
+  }
+  $("ejemplo").addEventListener("click", cargarEjemplo);
+  $("csv").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + aCSV(mats, prods, ajustes(), moneda)], { type: "text/csv" }));
+    a.download = "my-handmade-prices.csv"; document.body.appendChild(a); a.click(); a.remove();
+  });
+  $("importar").addEventListener("click", () => $("archivo").click());
+  $("archivo").addEventListener("change", () => {
+    const f = $("archivo").files && $("archivo").files[0]; if (!f) return;
+    const lector = new FileReader();
+    lector.onload = () => {
+      const r = importarCSV(String(lector.result), mats, prods);
+      if (r.error) { $("msgCsv").textContent = r.error; return; }
+      mats = r.mats; prods = r.prods; guardarTodo(); dibujarTodo();
+      $("msgCsv").textContent = "Imported " + r.nMats + " materials and " + r.nProds + " products.";
+      $("archivo").value = "";
+    };
+    lector.readAsText(f);
+  });
+
+  etiquetasMoneda();
+  if (location.hash === "#example") cargarEjemplo();
+  else if (prods.length) { ponerProducto(prods[0]); dibujarTodo(); }
+  else cargarEjemplo();
+</script>
+</body>
+</html>
